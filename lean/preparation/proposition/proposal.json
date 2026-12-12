@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\ge2$, take $R=\\mathbb{Z}/n\\mathbb{Z}$. In the paper, $V(G_n)=R\\setminus(U(R)\\cup J(R))$, where $U(R)$ is the set of units and $J(R)$ is the Jacobson radical. Distinct vertices $a,b$ are adjacent if $Ra+Rb=R$. For least nonnegative representatives, the vertex conditions are $\\gcd(a,n)>1$ and $p\\nmid a$ for some prime $p\\mid n$.",
+      "id": "vertices",
+      "lean_fragment": "  let vertices (n : ℕ) : Finset (Fin n) :=\n    Finset.univ.filter fun a =>\n      1 < Nat.gcd a.val n ∧\n        ∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ ¬ (p ∣ a.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjacency condition for distinct vertices is $\\gcd(a,b,n)=1$. A vertex set dominates if every vertex outside it has a neighbor in it.",
+      "id": "adjacency-and-domination",
+      "lean_fragment": "      S.card = j ∧ ∀ a ∈ V, a ∈ S ∨\n        ∃ b ∈ S, a ≠ b ∧ Nat.gcd (Nat.gcd a.val b.val) n = 1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, let $G_n=\\mathcal{G}(\\mathbb{Z}/n\\mathbb{Z})$ and put $N_n=|V(G_n)|$. Let $\\mathcal D_n$ be the family of vertex sets that dominate $G_n$. Write the ordinary domination polynomial as\n\n$$\nD(G_n;x)=\\sum_{j=0}^{N_n}d_{n,j}x^j,\n\\qquad\nd_{n,j}=\\bigl|\\{S\\in\\mathcal D_n: |S|=j\\}\\bigr|.\n$$",
+      "id": "coefficient-count",
+      "lean_fragment": "  let coeff (n j : ℕ) : ℕ :=\n    let V := vertices n\n    (V.powerset.filter fun S =>\n      S.card = j ∧ ∀ a ∈ V, a ∈ S ∨\n        ∃ b ∈ S, a ≠ b ∧ Nat.gcd (Nat.gcd a.val b.val) n = 1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the coefficient sequence of $D(G_n;x)$ satisfy log-concavity for every positive integer $n$? In precise terms, is\n\n$$\nd_{n,j+1}^{\\,2}\\ge d_{n,j}d_{n,j+2}\n\\qquad(n\\ge1,\\quad j\\ge0,\\quad j+2\\le N_n)?\n$$\n\nA solution may prove the inequality in full generality or give an explicit modulus and index where it fails.",
+      "id": "log-concavity",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n → ∀ j : ℕ, j + 2 ≤ (vertices n).card →\n    coeff n j * coeff n (j + 2) ≤ (coeff n (j + 1)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a prime power the graph is empty and $D(G_n;x)=1$. The paper assumes a nonzero ring throughout. For $n=1$, the extension to all positive moduli adopts the empty graph and $D(G_1;x)=1$.",
+      "id": "empty-graph-cases",
+      "lean_fragment": "  let vertices (n : ℕ) : Finset (Fin n) :=\n    Finset.univ.filter fun a =>\n      1 < Nat.gcd a.val n ∧\n        ∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ ¬ (p ∣ a.val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-02c508a1029217d818980deb6edf4fcdf0c7228e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts all ordinary dominating sets by size in the induced comaximal graph. It makes explicit the valid coefficient positions and allows a counterexample with a specific modulus and position.",
+      "credit": "Elham Mehdi-Nezhad posed the question in Problem Seven dot Three and gave the type-counting formula. The paper cites B. A. Rather for computations and coefficient properties of polynomials of the full comaximal graph.",
+      "motivation": "Theorem Five dot Five gives a way to count dominating sets of each size through the prime divisor types. The question asks whether those counts obey the same log-concavity inequality for every positive modulus.",
+      "statement": "For every positive integer $n$, let $G_n=\\mathcal{G}(\\mathbb{Z}/n\\mathbb{Z})$ and put $N_n=|V(G_n)|$. Let $\\mathcal D_n$ be the family of vertex sets that dominate $G_n$. Write the ordinary domination polynomial as\n\n$$\nD(G_n;x)=\\sum_{j=0}^{N_n}d_{n,j}x^j,\n\\qquad\nd_{n,j}=\\bigl|\\{S\\in\\mathcal D_n: |S|=j\\}\\bigr|.\n$$\n\nDoes the coefficient sequence of $D(G_n;x)$ satisfy log-concavity for every positive integer $n$? In precise terms, is\n\n$$\nd_{n,j+1}^{\\,2}\\ge d_{n,j}d_{n,j+2}\n\\qquad(n\\ge1,\\quad j\\ge0,\\quad j+2\\le N_n)?\n$$\n\nA solution may prove the inequality in full generality or give an explicit modulus and index where it fails.",
+      "title": "Log-concavity of domination polynomials of comaximal graphs of residue class rings"
+    },
+    "zh": {
+      "contribution": "形式化命题按大小计算诱导共极大图的全部普通支配集，明确了相邻三项的下标范围。若不等式失效，具体模数和下标即可给出反例。",
+      "credit": "Elham Mehdi-Nezhad 在第七节第三题提出这一问题，并给出按类型计数的公式。论文引用 B. A. Rather 对全顶点共极大图的多项式计算及系数性质研究。",
+      "motivation": "第五节第五定理按素因子类型计算各个大小的支配集个数。原题追问这些计数是否对所有正模数都满足同一个对数凹不等式。",
+      "statement": "对每个正整数 $n$，令 $G_n=\\mathcal{G}(\\mathbb{Z}/n\\mathbb{Z})$，并记 $N_n=|V(G_n)|$。记 $G_n$ 的所有支配集组成的集合为 $\\mathcal D_n$。普通支配多项式为\n\n$$\nD(G_n;x)=\\sum_{j=0}^{N_n}d_{n,j}x^j,\n\\qquad\nd_{n,j}=\\bigl|\\{S\\in\\mathcal D_n: |S|=j\\}\\bigr|.\n$$\n\n对每个正整数 $n$，$D(G_n;x)$ 的系数序列是否对数凹？也就是问下列不等式是否成立。\n\n$$\nd_{n,j+1}^{\\,2}\\ge d_{n,j}d_{n,j+2}\n\\qquad(n\\ge1,\\quad j\\ge0,\\quad j+2\\le N_n).\n$$\n\n解答可以证明该不等式对所有参数成立，也可以给出使其失效的具体模数和下标。",
+      "title": "剩余类环共极大图的支配多项式的对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034114-E4D0-ComaximalGraphDominationPolynomialLogConcavity",
+  "review_scope": {
+    "boundary_cases": "A prime power yields an empty graph. At modulus one, the paper excludes the zero ring and the frozen statement explicitly extends by the empty graph. Both cases have constant polynomial one and no triple of coefficient positions. Modulus zero is excluded by positivity.",
+    "correspondence": {
+      "conclusion": "The target asserts that the product of the two outer coefficients is at most the square of the middle coefficient for each valid triple. A strict reversal at one admissible modulus and index refutes it.",
+      "correspondence": "The Lean powerset count enumerates the same dominating subsets by size as the ordinary domination polynomial in the third identity of Theorem Five dot Five. The proof of that identity explains the equivalence with the type formula.",
+      "definitions": "The introduction and Lemma Two dot One define the induced graph by deleting units and the Jacobson radical and using comaximal adjacency. The target represents these conditions through prime divisibility and greatest common divisors of residue representatives.",
+      "hypotheses": "The modulus ranges over positive natural numbers and the index ranges over natural numbers whose next two positions still lie within the finite coefficient sequence. Every positive modulus is included.",
+      "reviewer": "site-review-nvqqXc6AqrEYgsv_m-9rF33pkQ_Aw56Th7WNvN9qXX4",
+      "scope": "The ordinary domination log-concavity question is one of the explicitly requested coefficient investigations. The first two identities of Theorem Five dot Five concern different counting families.",
+      "source_statement": "Problem Seven dot Three of the fixed first arXiv version asks about unimodality, log-concavity and zeros for the polynomials in Theorem Five dot Five. This entry states the ordinary domination log-concavity subquestion."
+    },
+    "dependencies": "The source correspondence uses the introduction, Lemma Two dot One, Corollary Five dot Four and Theorem Five dot Five. The frozen statement implements the defining count with Mathlib finite sets and natural arithmetic.",
+    "domains": "Each residue is represented by its least nonnegative integer in the finite type for the given modulus. Sizes, coefficients and indices are natural numbers.",
+    "nonvacuity": "The modulus six has three vertices, so there are admissible triples. For every modulus the whole vertex set dominates, so the coefficient at the vertex count is one.",
+    "preparer": "site-publication-02c508a1029217d818980deb6edf4fcdf0c7228e",
+    "reviewer": "site-review-nvqqXc6AqrEYgsv_m-9rF33pkQ_Aw56Th7WNvN9qXX4",
+    "source_sha256": "b1011ae1645ef04130b8ec2f5e6fe15f055d2526c36c0485e66c92ccf9c88af7",
+    "target_digest": "f3d522a134f2aa556989c878499cb8238ca989353857c4714886249377d20173"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elham Mehdi-Nezhad"
+    ],
+    "locator": "Problem Seven dot Three, the log-concavity question for the ordinary domination polynomial.",
+    "path": "README.md",
+    "prior_credit": "Elham Mehdi-Nezhad posed the question and derived the ordinary domination polynomial via the type graph. The introduction cites B. A. Rather for computations on the full comaximal graph with at most three distinct prime divisors.",
+    "revision": "02c508a1029217d818980deb6edf4fcdf0c7228e",
+    "sha256": "b1011ae1645ef04130b8ec2f5e6fe15f055d2526c36c0485e66c92ccf9c88af7"
+  },
+  "source_digest": "b1011ae1645ef04130b8ec2f5e6fe15f055d2526c36c0485e66c92ccf9c88af7",
+  "sources": {
+    "README.md": {
+      "sha256": "b1011ae1645ef04130b8ec2f5e6fe15f055d2526c36c0485e66c92ccf9c88af7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\ndef wishpool_target_prop : Prop :=\n  let vertices (n : ℕ) : Finset (Fin n) :=\n    Finset.univ.filter fun a =>\n      1 < Nat.gcd a.val n ∧\n        ∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ ¬ (p ∣ a.val)\n  let coeff (n j : ℕ) : ℕ :=\n    let V := vertices n\n    (V.powerset.filter fun S =>\n      S.card = j ∧ ∀ a ∈ V, a ∈ S ∨\n        ∃ b ∈ S, a ≠ b ∧ Nat.gcd (Nat.gcd a.val b.val) n = 1).card\n  ∀ n : ℕ, 0 < n → ∀ j : ℕ, j + 2 ≤ (vertices n).card →\n    coeff n j * coeff n (j + 2) ≤ (coeff n (j + 1)) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "f3d522a134f2aa556989c878499cb8238ca989353857c4714886249377d20173"
+  },
+  "target_id": "proposition"
+}
