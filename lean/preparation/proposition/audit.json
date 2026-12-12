@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For a prime power every nonunit belongs to the unique maximal ideal and fails the second condition. For modulus one no prime divides the modulus.",
+      "clause": "vertices",
+      "conclusion": "The resulting finite set is the vertex set of the induced comaximal graph of the residue class ring.",
+      "definitions": "A representative is a nonunit when its greatest common divisor with the modulus exceeds one. It lies outside the Jacobson radical when some prime divisor of the modulus fails to divide it.",
+      "dependencies": "The introduction gives the graph definition and Lemma Two dot One proves the maximal ideal characterization used by the filter.",
+      "hypotheses": "For a modulus at least two, every maximal ideal comes from a distinct prime dividing the modulus. The filter enforces both vertex conditions simultaneously.",
+      "nonvacuity": "For modulus six the representatives two, three and four satisfy both filter predicates.",
+      "quantifiers": "For each positive modulus the finite type ranges over every least nonnegative representative exactly once.",
+      "scope_and_credit": "This is the induced comaximal graph used by Elham Mehdi-Nezhad in the source question and in the ordinary polynomial formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset satisfies domination exactly when the graph has no vertices. Membership always makes the whole vertex set dominating.",
+      "clause": "adjacency-and-domination",
+      "conclusion": "A vertex already in the subset satisfies domination by membership. Every other vertex satisfies it precisely when the neighbor witness exists.",
+      "definitions": "Adjacency requires distinct representatives and greatest common divisor one for the two representatives and the modulus. Their principal ideals then generate the whole ring.",
+      "dependencies": "The introduction defines ordinary domination, and Lemma Two dot One translates comaximal adjacency to sharing no maximal ideal.",
+      "hypotheses": "The powerset restricts potential dominating sets to graph vertices and the neighbor witness is drawn from the same subset.",
+      "nonvacuity": "At modulus six the representative three is adjacent to both of the other vertices and gives a dominating singleton.",
+      "quantifiers": "Every vertex is tested against each candidate vertex subset. A vertex outside that subset must have at least one neighbor inside it.",
+      "scope_and_credit": "Ordinary domination is the notion defined in the introduction and counted by the third identity of Theorem Five dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is exactly one subset of size zero. It contributes precisely for the empty graph. The vertex set is the unique subset at the top degree and always contributes.",
+      "clause": "coefficient-count",
+      "conclusion": "The count agrees with the third identity of Theorem Five dot Five, whose support classes are fully selected or selected by nonempty subsets as dictated by domination.",
+      "definitions": "The cardinality of the filtered powerset equals the coefficient of the monomial with exponent equal to the selected size.",
+      "dependencies": "Corollary Five dot Four supplies the type weights. Theorem Five dot Five counts the same subsets grouped by support and has the direct count as its coefficient interpretation.",
+      "hypotheses": "All candidates are subsets of the finite vertex set. Thus the coefficient sequence has positions from zero through the vertex count.",
+      "nonvacuity": "The top-degree coefficient is one and the counts are positive from the least dominating size through the vertex count by closure under supersets.",
+      "quantifiers": "For each modulus and natural size the powerset contains every candidate subset once, and the filter selects exactly the candidates of that size that dominate.",
+      "scope_and_credit": "Elham Mehdi-Nezhad gives the ordinary counting formula. The Lean definition formalizes its counting interpretation for the residue ring family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition admits the triple beginning at zero whenever there are at least two vertices and includes the triple ending at the highest degree.",
+      "clause": "log-concavity",
+      "conclusion": "The Lean comparison puts the product of the outer coefficients on the left of the less-than-or-equal relation and the middle coefficient squared on the right. This matches the displayed greater-than-or-equal relation in the manuscript.",
+      "definitions": "The indexed inequality uses three consecutive ordinary domination coefficients and squares the one at the middle position.",
+      "dependencies": "The index bound is the cardinality of the same finite vertex set used in the powerset coefficient counts.",
+      "hypotheses": "The positivity condition selects positive moduli and the index condition ensures all three coefficients belong to the displayed finite sequence.",
+      "nonvacuity": "The modulus six gives three vertices and admits triples beginning at zero and one. Ordinary domination coefficients have contiguous nonzero support.",
+      "quantifiers": "The proposition is universal over positive natural moduli and natural starting indices whose second successor does not exceed the vertex count.",
+      "scope_and_credit": "Problem Seven dot Three asks this log-concavity subquestion for all moduli. Proof of the universal inequality or refutation at one admissible triple resolves that subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For modulus one the prime witness is impossible. At each prime power the nonunit condition and the prime witness cannot both hold.",
+      "clause": "empty-graph-cases",
+      "conclusion": "In each empty case the sole subset is the empty dominating set, yielding the constant polynomial one and an empty range of inequality indices.",
+      "definitions": "For a prime power each nonunit is a multiple of the unique prime divisor, and for modulus one the set of prime divisors is empty.",
+      "dependencies": "Lemma Two dot One gives the empty graph for local rings. The same conclusion at modulus one follows directly from the frozen representative filter.",
+      "hypotheses": "The paper uses nonzero rings. The positive-modulus formalization declares the modulus-one case as an empty graph and excludes modulus zero.",
+      "nonvacuity": "The absence of coefficient triples for empty graphs adds no mathematical restriction to the universally quantified question on nonzero residue rings.",
+      "quantifiers": "The Lean vertex predicate is evaluated for every positive modulus, including prime powers and one.",
+      "scope_and_credit": "The prime-power case follows from Elham Mehdi-Nezhad’s graph definition. The frozen manuscript explicitly records the empty graph convention at modulus one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0e068cd3a148e792d0c234a4156b12e9e2ba518280e0412484ffa532e2ecf6b",
+  "repository": "lean4human/L4H-20261212-034114-E4D0-ComaximalGraphDominationPolynomialLogConcavity",
+  "reviewer_operation": "site-review-nvqqXc6AqrEYgsv_m-9rF33pkQ_Aw56Th7WNvN9qXX4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed first arXiv version of Elham Mehdi-Nezhad explicitly asks for log-concavity in Problem Seven dot Three. Theorem Five dot Five defines three separate counts, and its third identity counts ordinary dominating sets by cardinality. The frozen manuscript and Lean definition cover the entire coefficient sequence and all relevant residue rings. The empty graph extension at modulus one adds no inequality. Independence, independent domination, unimodality and zeros are separate investigations in the same source question.",
+  "source_digest": "b1011ae1645ef04130b8ec2f5e6fe15f055d2526c36c0485e66c92ccf9c88af7",
+  "target_id": "proposition"
+}

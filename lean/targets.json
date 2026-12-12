@@ -24,6 +24,30 @@
           "value": "这道题研究各相邻规模的支配集计数是否在所有正模数的共极大图中都满足同一个局部不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "A prime power yields an empty graph. At modulus one, the paper excludes the zero ring and the frozen statement explicitly extends by the empty graph. Both cases have constant polynomial one and no triple of coefficient positions. Modulus zero is excluded by positivity.",
+        "correspondence": {
+          "conclusion": "The target asserts that the product of the two outer coefficients is at most the square of the middle coefficient for each valid triple. A strict reversal at one admissible modulus and index refutes it.",
+          "correspondence": "The Lean powerset count enumerates the same dominating subsets by size as the ordinary domination polynomial in the third identity of Theorem Five dot Five. The proof of that identity explains the equivalence with the type formula.",
+          "definitions": "The introduction and Lemma Two dot One define the induced graph by deleting units and the Jacobson radical and using comaximal adjacency. The target represents these conditions through prime divisibility and greatest common divisors of residue representatives.",
+          "hypotheses": "The modulus ranges over positive natural numbers and the index ranges over natural numbers whose next two positions still lie within the finite coefficient sequence. Every positive modulus is included.",
+          "reviewer": "site-review-nvqqXc6AqrEYgsv_m-9rF33pkQ_Aw56Th7WNvN9qXX4",
+          "scope": "The ordinary domination log-concavity question is one of the explicitly requested coefficient investigations. The first two identities of Theorem Five dot Five concern different counting families.",
+          "source_statement": "Problem Seven dot Three of the fixed first arXiv version asks about unimodality, log-concavity and zeros for the polynomials in Theorem Five dot Five. This entry states the ordinary domination log-concavity subquestion."
+        },
+        "dependencies": "The source correspondence uses the introduction, Lemma Two dot One, Corollary Five dot Four and Theorem Five dot Five. The frozen statement implements the defining count with Mathlib finite sets and natural arithmetic.",
+        "domains": "Each residue is represented by its least nonnegative integer in the finite type for the given modulus. Sizes, coefficients and indices are natural numbers.",
+        "evidence": {
+          "audit_sha256": "761beb760679e73b87b3aa9e862084fa4c54451bd66ad198f42d8f3c23708d40",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0e068cd3a148e792d0c234a4156b12e9e2ba518280e0412484ffa532e2ecf6b"
+        },
+        "nonvacuity": "The modulus six has three vertices, so there are admissible triples. For every modulus the whole vertex set dominates, so the coefficient at the vertex count is one.",
+        "preparer": "site-publication-02c508a1029217d818980deb6edf4fcdf0c7228e",
+        "reviewer": "site-review-nvqqXc6AqrEYgsv_m-9rF33pkQ_Aw56Th7WNvN9qXX4",
+        "source_sha256": "b1011ae1645ef04130b8ec2f5e6fe15f055d2526c36c0485e66c92ccf9c88af7",
+        "target_digest": "f3d522a134f2aa556989c878499cb8238ca989353857c4714886249377d20173"
+      },
       "source": {
         "authors": [
           "Elham Mehdi-Nezhad"
@@ -34,7 +58,7 @@
         "revision": "02c508a1029217d818980deb6edf4fcdf0c7228e",
         "sha256": "b1011ae1645ef04130b8ec2f5e6fe15f055d2526c36c0485e66c92ccf9c88af7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f3d522a134f2aa556989c878499cb8238ca989353857c4714886249377d20173"
     }
   }
