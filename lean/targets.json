@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034114-E4D0-ComaximalGraphDominationPolynomialLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, let $G_n=\\mathcal{G}(\\mathbb{Z}/n\\mathbb{Z})$ and put $N_n=|V(G_n)|$. Let $\\mathcal D_n$ be the family of vertex sets that dominate $G_n$. Write the ordinary domination polynomial as\n\n$$\nD(G_n;x)=\\sum_{j=0}^{N_n}d_{n,j}x^j,\n\\qquad\nd_{n,j}=\\bigl|\\{S\\in\\mathcal D_n: |S|=j\\}\\bigr|.\n$$\n\nDoes the coefficient sequence of $D(G_n;x)$ satisfy log-concavity for every positive integer $n$? In precise terms, is\n\n$$\nd_{n,j+1}^{\\,2}\\ge d_{n,j}d_{n,j+2}\n\\qquad(n\\ge1,\\quad j\\ge0,\\quad j+2\\le N_n)?\n$$\n\nA solution may prove the inequality in full generality or give an explicit modulus and index where it fails.",
+          "title": "Log-concavity of domination polynomials of comaximal graphs of residue class rings",
+          "value": "This asks whether counts of dominating vertex sets of successive sizes obey a uniform local inequality across the comaximal graphs of all positive moduli."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $G_n=\\mathcal{G}(\\mathbb{Z}/n\\mathbb{Z})$，并记 $N_n=|V(G_n)|$。记 $G_n$ 的所有支配集组成的集合为 $\\mathcal D_n$。普通支配多项式为\n\n$$\nD(G_n;x)=\\sum_{j=0}^{N_n}d_{n,j}x^j,\n\\qquad\nd_{n,j}=\\bigl|\\{S\\in\\mathcal D_n: |S|=j\\}\\bigr|.\n$$\n\n对每个正整数 $n$，$D(G_n;x)$ 的系数序列是否对数凹？也就是问下列不等式是否成立。\n\n$$\nd_{n,j+1}^{\\,2}\\ge d_{n,j}d_{n,j+2}\n\\qquad(n\\ge1,\\quad j\\ge0,\\quad j+2\\le N_n).\n$$\n\n解答可以证明该不等式对所有参数成立，也可以给出使其失效的具体模数和下标。",
+          "title": "剩余类环共极大图的支配多项式的对数凹性",
+          "value": "这道题研究各相邻规模的支配集计数是否在所有正模数的共极大图中都满足同一个局部不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Elham Mehdi-Nezhad"
+        ],
+        "locator": "Problem Seven dot Three, the log-concavity question for the ordinary domination polynomial.",
+        "path": "README.md",
+        "prior_credit": "Elham Mehdi-Nezhad posed the question and derived the ordinary domination polynomial via the type graph. The introduction cites B. A. Rather for computations on the full comaximal graph with at most three distinct prime divisors.",
+        "revision": "02c508a1029217d818980deb6edf4fcdf0c7228e",
+        "sha256": "b1011ae1645ef04130b8ec2f5e6fe15f055d2526c36c0485e66c92ccf9c88af7"
+      },
+      "state": "preparing",
+      "target_digest": "f3d522a134f2aa556989c878499cb8238ca989353857c4714886249377d20173"
+    }
+  }
 }
